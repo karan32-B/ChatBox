@@ -22,8 +22,13 @@ app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 
 // frontend request from which origin
+const allowedOrigins = (process.env.FRONTEND_ORIGIN || "https://chatbox-kumark69950-6565.vercel.app")
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
 const corsOption = {
-  origin: process.env.FRONTEND_ORIGIN || "https://chatbox-kumark69950-6565.vercel.app",
+  origin: allowedOrigins,
   credentials: true,
 };
 

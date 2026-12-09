@@ -1,20 +1,9 @@
 import axios from "axios";
 
-// const api = axios.create({
-//   baseURL: `${process.env.REACT_APP_API_URL || "https://chatbox-k5d5.onrender.com"}/api/v1`,
-//   withCredentials: true,
-// });
-
-// const api = axios.create({
-//   baseURL: `${process.env.REACT_APP_API_URL || "https://chatbox-k5d5.onrender.com"}/api/v1`,
-//   withCredentials: true,
-// });
-
-
-import axios from "axios";
+const apiOrigin = (process.env.REACT_APP_API_URL || "https://chatbox-k5d5.onrender.com").replace(/\/+$/, "");
 
 const api = axios.create({
-  baseURL: "https://chatbox-k5d5.onrender.com/api/v1",
+  baseURL: `${apiOrigin}/api/v1`,
   withCredentials: true,
 });
 
