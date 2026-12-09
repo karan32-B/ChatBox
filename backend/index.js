@@ -23,7 +23,7 @@ app.use(cookieParser());
 
 // frontend request from which origin
 const corsOption = {
-  origin: process.env.FRONTEND_ORIGIN || "http://localhost:3000",
+  origin: process.env.FRONTEND_ORIGIN || "chatbox-kumark69950-6565.vercel.app",
   credentials: true,
 };
 
