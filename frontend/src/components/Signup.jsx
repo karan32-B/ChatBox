@@ -14,9 +14,9 @@ const Signup = () => {
     });
     const navigate = useNavigate();
 
-    const handleCheckbox = (gender) => {
-        setUser({ ...user, gender })
-    }
+    // const handleCheckbox = (gender) => {
+    //     setUser({ ...user, gender })
+    // }
 
     const onSubmitHandler = async (e) => {
         e.preventDefault();
