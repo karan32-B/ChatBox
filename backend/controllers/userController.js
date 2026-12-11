@@ -80,7 +80,7 @@ export const login = async (req, res) => {
       .cookie("biscuit", token, {
         maxAge: 1 * 24 * 60 * 60 * 1000,
         httpOnly: true,
-        sameSite: "strict",
+        sameSite: process.env.NODE_ENV === "production" ? "none" : "strict",
         secure: process.env.NODE_ENV === "production",
         path: "/",
       })
@@ -100,7 +100,7 @@ export const logout = (req, res) => {
   try {
     const cookieOptions = {
       httpOnly: true,
-      sameSite: "strict",
+      sameSite: process.env.NODE_ENV === "production" ? "none" : "strict",
       secure: process.env.NODE_ENV === "production",
       path: "/",
     };
